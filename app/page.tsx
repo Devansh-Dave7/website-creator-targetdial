@@ -2,6 +2,7 @@ import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase";
 import type { ProjectRow } from "@/lib/types";
 import { NewSiteDialog } from "@/components/new-site-dialog";
+import { DeleteProjectButton } from "@/components/delete-project-button";
 
 export const dynamic = "force-dynamic";
 
@@ -171,7 +172,7 @@ function ProjectsTable({ projects }: { projects: ProjectRow[] }) {
         {projects.map((p, i) => (
           <li
             key={p.id}
-            className="border-b last:border-b-0 border-[var(--ink-hair)] border-opacity-25 rise"
+            className="relative border-b last:border-b-0 border-[var(--ink-hair)] border-opacity-25 rise group/row"
             style={{ animationDelay: `${40 + i * 30}ms` }}
           >
             <Link
@@ -205,6 +206,11 @@ function ProjectsTable({ projects }: { projects: ProjectRow[] }) {
                 Edit →
               </span>
             </Link>
+            <div
+              className="hidden md:block absolute top-1/2 -translate-y-1/2 right-[108px] opacity-0 group-hover/row:opacity-100 transition-opacity"
+            >
+              <DeleteProjectButton id={p.id} name={p.name} />
+            </div>
           </li>
         ))}
       </ol>
