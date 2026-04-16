@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{seo.title}}</title>
+  <meta name="description" content="{{seo.description}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" />
+  <style id="theme">
+    :root {
+      --primary: {{theme.primary}};
+      --primary-dark: {{theme.primaryDark}};
+      --primary-light: {{theme.primaryLight}};
+      --accent: {{theme.accent}};
+      --accent-dark: {{theme.accentDark}};
+      --paper: {{theme.paper}};
+      --paper-light: {{theme.paperLight}};
+      --ink: {{theme.ink}};
+      --ink-muted: {{theme.inkMuted}};
+    }
+  </style>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+{{{symbolDefs}}}
+
+<!-- Top bar -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="{{business.name}}">
+      <span class="brand-mark">
+        {{#if business.logoUrl}}
+          <img src="{{business.logoUrl}}" alt="{{business.name}} logo" />
+        {{else}}
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M32 8 34 30 56 32 34 34 32 56 30 34 8 32 30 30Z" fill="currentColor" />
+            <circle cx="32" cy="32" r="3" fill="var(--primary)" />
+          </svg>
+        {{/if}}
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{{business.name}}</span>
+        <span class="brand-sub">{{business.subtitle}}</span>
+      </span>
+    </a>
+
+    <nav class="nav-main" aria-label="Primary">
+      <ul>
+        {{#each nav.items}}
+          <li><a href="{{href}}">{{label}}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-outline btn-phone" href="{{nav.phoneCta.href}}">
+        <svg class="icon icon-sm"><use href="#icon-phone" /></svg>
+        <span>{{nav.phoneCta.label}}</span>
+      </a>
+      <a class="btn btn-accent" href="{{nav.primaryCta.href}}">{{nav.primaryCta.label}}</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-mobile" id="nav-mobile" hidden>
+    <ul>
+      {{#each nav.items}}
+        <li><a href="{{href}}">{{label}}</a></li>
+      {{/each}}
+      <li><a href="{{nav.phoneCta.href}}">{{nav.phoneCta.label}}</a></li>
+      <li><a class="btn btn-accent" href="{{nav.primaryCta.href}}">{{nav.primaryCta.label}}</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="{{hero.imageUrl}}" alt="" loading="eager" />
+    <div class="hero-bg-wash"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow eyebrow-on-dark">
+        <span class="eyebrow-dot"></span>
+        {{hero.badge}}
+      </span>
+      <h1 class="display">
+        {{hero.headlineLine1}}
+        <br />
+        <span class="accent-text">{{hero.headlineLine2}}</span>
+      </h1>
+      <p class="hero-subtext">{{hero.subtext}}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent btn-lg" href="{{hero.primaryCta.href}}">
+          {{hero.primaryCta.label}}
+          <svg class="icon icon-sm"><use href="#icon-arrow" /></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="{{hero.secondaryCta.href}}">
+          <svg class="icon icon-sm"><use href="#icon-phone" /></svg>
+          {{hero.secondaryCta.label}}
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <svg class="icon icon-sm"><use href="#icon-map-pin" /></svg>
+          {{business.address}}
+        </span>
+        <span>
+          <svg class="icon icon-sm"><use href="#icon-phone" /></svg>
+          {{business.phone}}
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0 80V20C240 60 480 0 720 10S1200 70 1440 20V80Z" fill="var(--paper)" />
+    </svg>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section section-services" id="services">
+  <div class="container">
+    <header class="section-header center">
+      <span class="eyebrow">{{services.label}}</span>
+      <h2 class="display">{{services.heading}}</h2>
+      <p class="section-description">{{services.description}}</p>
+    </header>
+
+    <div class="service-grid">
+      {{#each services.items}}
+        <article class="service-card">
+          <div class="service-card-media">
+            <img src="{{imageUrl}}" alt="{{title}}" loading="lazy" />
+            <span class="service-card-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-{{iconName}}" /></svg>
+            </span>
+          </div>
+          <div class="service-card-body">
+            <h3>{{title}}</h3>
+            <p>{{description}}</p>
+            <a class="service-card-cta" href="{{ctaHref}}">
+              {{ctaLabel}}
+              <svg class="icon icon-sm"><use href="#icon-arrow" /></svg>
+            </a>
+          </div>
+        </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="section section-why" id="why-us">
+  <div class="container why-grid">
+    <div class="why-text">
+      <span class="eyebrow">{{whyUs.label}}</span>
+      <h2 class="display">
+        {{whyUs.headingLine1}}
+        <br />
+        <span class="accent-text">{{whyUs.headingAccent}}</span>
+      </h2>
+      <p class="section-description left">{{whyUs.description}}</p>
+      <ul class="why-features">
+        {{#each whyUs.features}}
+          <li>
+            <span class="why-feature-icon"><svg class="icon"><use href="#icon-{{iconName}}" /></svg></span>
+            <div>
+              <h4>{{title}}</h4>
+              <p>{{description}}</p>
+            </div>
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+
+    <aside class="why-panel">
+      <div class="why-stats">
+        {{#each whyUs.stats}}
+          <div class="why-stat">
+            <span class="why-stat-value">{{value}}</span>
+            <span class="why-stat-label">{{label}}</span>
+          </div>
+        {{/each}}
+      </div>
+      <div class="why-cta">
+        <p>{{whyUs.cta.heading}}</p>
+        <a class="btn btn-accent btn-lg" href="{{whyUs.cta.buttonHref}}">
+          {{whyUs.cta.buttonLabel}}
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section-contact" id="contact">
+  <div class="container">
+    <header class="section-header">
+      <span class="eyebrow">{{contact.label}}</span>
+      <h2 class="display">
+        {{contact.heading}}
+        <span class="accent-text">{{contact.headingAccent}}</span>
+      </h2>
+      <p class="section-description left">{{contact.description}}</p>
+    </header>
+
+    <div class="contact-grid">
+      <ul class="contact-methods">
+        {{#each contact.methods}}
+          <li>
+            <a href="{{href}}" class="contact-method">
+              <span class="contact-method-icon"><svg class="icon"><use href="#icon-{{iconName}}" /></svg></span>
+              <span class="contact-method-text">
+                <span class="contact-method-label">{{label}}</span>
+                <span class="contact-method-value">{{value}}</span>
+              </span>
+            </a>
+          </li>
+        {{/each}}
+      </ul>
+
+      <aside class="contact-card">
+        <span class="contact-card-icon"><svg class="icon"><use href="#icon-clock" /></svg></span>
+        <h3>{{contact.estimateCard.heading}}</h3>
+        <p>{{contact.estimateCard.description}}</p>
+        <a class="btn btn-accent btn-lg btn-block" href="{{contact.estimateCard.buttonHref}}">
+          {{contact.estimateCard.buttonLabel}}
+          <svg class="icon icon-sm"><use href="#icon-arrow" /></svg>
+        </a>
+        <div class="contact-hiring">
+          <p>{{contact.hiring.text}}</p>
+          <a class="contact-hiring-link" href="{{contact.hiring.linkHref}}">
+            {{contact.hiring.linkLabel}}
+            <svg class="icon icon-sm"><use href="#icon-arrow" /></svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-on-dark" href="#top" aria-label="{{business.name}}">
+        <span class="brand-mark">
+          {{#if business.logoUrl}}
+            <img src="{{business.logoUrl}}" alt="{{business.name}} logo" />
+          {{else}}
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M32 8 34 30 56 32 34 34 32 56 30 34 8 32 30 30Z" fill="currentColor" />
+              <circle cx="32" cy="32" r="3" fill="var(--primary)" />
+            </svg>
+          {{/if}}
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">{{business.name}}</span>
+          <span class="brand-sub">{{business.subtitle}}</span>
+        </span>
+      </a>
+      <p class="footer-description">{{footer.description}}</p>
+      <div class="footer-social">
+        {{#each footer.social}}
+          <a href="{{href}}" aria-label="{{label}}">
+            <svg class="icon"><use href="#icon-{{iconName}}" /></svg>
+          </a>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        {{#each footer.quickLinks}}
+          <li><a href="{{href}}">{{label}}</a></li>
+        {{/each}}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul class="footer-contact">
+        <li>{{footer.contactPhone}}</li>
+        <li>{{footer.contactEmail}}</li>
+        <li>{{footer.contactAddressLine1}}</li>
+        <li>{{footer.contactAddressLine2}}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-accreditations">
+    {{#each footer.accreditations}}
+      <span>{{this}}</span>
+    {{/each}}
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{footer.copyrightYear}} {{footer.copyrightOwner}}. All rights reserved.</p>
+    <p>Hosted by <a href="{{footer.hostedByHref}}">{{footer.hostedByLabel}}</a></p>
+  </div>
+</footer>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
