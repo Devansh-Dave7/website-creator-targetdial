@@ -33,7 +33,6 @@ export const POSITIVELY_CLEAN_DEFAULTS: PositivelyCleanData = {
       { label: "Contact", href: "#contact" },
       { label: "Hiring", href: "#contact" }
     ],
-    phoneCta: { label: "(555) 123-4567", href: "tel:+15551234567" },
     primaryCta: { label: "Free Estimate", href: "#contact" }
   },
   hero: {
@@ -135,26 +134,6 @@ export const POSITIVELY_CLEAN_DEFAULTS: PositivelyCleanData = {
     headingAccent: "Cleaner Space?",
     description:
       "Contact us today for a free estimate — we're here to help make your space feel brand new.",
-    methods: [
-      {
-        iconName: "phone",
-        label: "Call Us",
-        value: "(555) 123-4567",
-        href: "tel:+15551234567"
-      },
-      {
-        iconName: "mail",
-        label: "Email Us",
-        value: "hello@yourbusiness.com",
-        href: "mailto:hello@yourbusiness.com"
-      },
-      {
-        iconName: "map-pin",
-        label: "Office Location",
-        value: "123 Main Street, Your City, ST",
-        href: "https://maps.google.com/?q=123+Main+Street"
-      }
-    ],
     estimateCard: {
       heading: "Get Your Free Estimate Today",
       description:
@@ -182,10 +161,6 @@ export const POSITIVELY_CLEAN_DEFAULTS: PositivelyCleanData = {
       { label: "Careers", href: "#" },
       { label: "Privacy Policy", href: "#" }
     ],
-    contactPhone: "(555) 123-4567",
-    contactEmail: "hello@yourbusiness.com",
-    contactAddressLine1: "123 Main Street",
-    contactAddressLine2: "Your City, ST 00000",
     accreditations: ["BBB Accredited Business", "Locally Owned & Operated"],
     copyrightYear: "2026",
     copyrightOwner: "Your Business, LLC",

@@ -24,13 +24,6 @@ export type Stat = {
   label: string;
 };
 
-export type ContactMethod = {
-  iconName: string; // "phone" | "mail" | "map-pin"
-  label: string;
-  value: string;
-  href: string;
-};
-
 export type SocialLink = {
   iconName: string; // "facebook" | "instagram" | "linkedin"
   label: string;
@@ -60,7 +53,6 @@ export type PositivelyCleanData = {
   };
   nav: {
     items: NavItem[];
-    phoneCta: CTA;
     primaryCta: CTA;
   };
   hero: {
@@ -96,7 +88,6 @@ export type PositivelyCleanData = {
     heading: string;
     headingAccent: string;
     description: string;
-    methods: ContactMethod[];
     estimateCard: {
       heading: string;
       description: string;
@@ -113,10 +104,6 @@ export type PositivelyCleanData = {
     description: string;
     social: SocialLink[];
     quickLinks: NavItem[];
-    contactPhone: string;
-    contactEmail: string;
-    contactAddressLine1: string;
-    contactAddressLine2: string;
     accreditations: string[];
     copyrightYear: string;
     copyrightOwner: string;
@@ -263,20 +250,6 @@ export const POSITIVELY_CLEAN_FORM: FieldGroup[] = [
       { kind: "text", path: "contact.heading", label: "Heading" },
       { kind: "text", path: "contact.headingAccent", label: "Heading · accent" },
       { kind: "text", path: "contact.description", label: "Description", multiline: true },
-      {
-        kind: "repeater",
-        path: "contact.methods",
-        label: "Contact methods",
-        itemLabel: "Method",
-        min: 1,
-        max: 5,
-        itemFields: [
-          { kind: "icon", path: "iconName", label: "Icon" },
-          { kind: "text", path: "label", label: "Label" },
-          { kind: "text", path: "value", label: "Value" },
-          { kind: "text", path: "href", label: "Link" }
-        ]
-      },
       { kind: "text", path: "contact.estimateCard.heading", label: "Estimate card · heading" },
       { kind: "text", path: "contact.estimateCard.description", label: "Estimate card · description", multiline: true },
       { kind: "text", path: "contact.estimateCard.buttonLabel", label: "Estimate card · button" },

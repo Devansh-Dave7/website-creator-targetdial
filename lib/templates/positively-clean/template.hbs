@@ -56,9 +56,9 @@
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-outline btn-phone" href="{{nav.phoneCta.href}}">
+      <a class="btn btn-outline btn-phone" href="{{business.phoneHref}}">
         <svg class="icon icon-sm"><use href="#icon-phone" /></svg>
-        <span>{{nav.phoneCta.label}}</span>
+        <span>{{business.phone}}</span>
       </a>
       <a class="btn btn-accent" href="{{nav.primaryCta.href}}">{{nav.primaryCta.label}}</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -72,7 +72,7 @@
       {{#each nav.items}}
         <li><a href="{{href}}">{{label}}</a></li>
       {{/each}}
-      <li><a href="{{nav.phoneCta.href}}">{{nav.phoneCta.label}}</a></li>
+      <li><a href="{{business.phoneHref}}">{{business.phone}}</a></li>
       <li><a class="btn btn-accent" href="{{nav.primaryCta.href}}">{{nav.primaryCta.label}}</a></li>
     </ul>
   </div>
@@ -216,17 +216,33 @@
 
     <div class="contact-grid">
       <ul class="contact-methods">
-        {{#each contact.methods}}
-          <li>
-            <a href="{{href}}" class="contact-method">
-              <span class="contact-method-icon"><svg class="icon"><use href="#icon-{{iconName}}" /></svg></span>
-              <span class="contact-method-text">
-                <span class="contact-method-label">{{label}}</span>
-                <span class="contact-method-value">{{value}}</span>
-              </span>
-            </a>
-          </li>
-        {{/each}}
+        <li>
+          <a href="{{business.phoneHref}}" class="contact-method">
+            <span class="contact-method-icon"><svg class="icon"><use href="#icon-phone" /></svg></span>
+            <span class="contact-method-text">
+              <span class="contact-method-label">Call Us</span>
+              <span class="contact-method-value">{{business.phone}}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:{{business.email}}" class="contact-method">
+            <span class="contact-method-icon"><svg class="icon"><use href="#icon-mail" /></svg></span>
+            <span class="contact-method-text">
+              <span class="contact-method-label">Email Us</span>
+              <span class="contact-method-value">{{business.email}}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="https://maps.google.com/?q={{business.address}}" class="contact-method">
+            <span class="contact-method-icon"><svg class="icon"><use href="#icon-map-pin" /></svg></span>
+            <span class="contact-method-text">
+              <span class="contact-method-label">Office Location</span>
+              <span class="contact-method-value">{{business.address}}</span>
+            </span>
+          </a>
+        </li>
       </ul>
 
       <aside class="contact-card">
@@ -293,10 +309,9 @@
     <div class="footer-col">
       <h5>Contact</h5>
       <ul class="footer-contact">
-        <li>{{footer.contactPhone}}</li>
-        <li>{{footer.contactEmail}}</li>
-        <li>{{footer.contactAddressLine1}}</li>
-        <li>{{footer.contactAddressLine2}}</li>
+        <li>{{business.phone}}</li>
+        <li>{{business.email}}</li>
+        <li>{{business.address}}</li>
       </ul>
     </div>
   </div>
